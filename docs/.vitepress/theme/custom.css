@@ -1,38 +1,153 @@
-/* ===== CTA wrapper spacing ===== */
-.cta-wrapper {
-  margin-top: 48px;
-  padding-bottom: 64px;
+/* ===== Design tokens ===== */
+
+:root {
+  --yy-brand: #07c160;
+  --yy-brand-deep: #04893f;
+  --yy-brand-soft: rgba(7, 193, 96, 0.1);
+  --yy-bg: #ffffff;
+  --yy-bg-soft: #f6f8f7;
+  --yy-bg-mute: #eef1f0;
+  --yy-ink: #17242b;
+  --yy-ink-2: #4b5c62;
+  --yy-ink-3: #86959b;
+  --yy-line: #e5eae8;
+  --yy-card: #ffffff;
+  --yy-shadow: 0 1px 2px rgba(23, 36, 43, 0.04), 0 12px 32px rgba(23, 36, 43, 0.08);
+  --yy-radius: 16px;
+  --yy-nav-h: 64px;
 }
 
-@media (max-width: 640px) {
-  .cta-wrapper {
-    margin-top: 32px;
-    padding-bottom: 48px;
-  }
+.dark {
+  --yy-brand: #2bd477;
+  --yy-brand-deep: #1ea55e;
+  --yy-brand-soft: rgba(43, 212, 119, 0.12);
+  --yy-bg: #101414;
+  --yy-bg-soft: #151a19;
+  --yy-bg-mute: #1e2524;
+  --yy-ink: #e6efec;
+  --yy-ink-2: #a8b8b4;
+  --yy-ink-3: #6f7f7b;
+  --yy-line: #26302d;
+  --yy-card: #151b1a;
+  --yy-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
-/* ===== Responsive layout width ===== */
+/* ===== Home page shell ===== */
 
-/* Cap content width on large screens for focused reading */
-.VPHome {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+html {
+  scroll-behavior: smooth;
 }
 
-/* Reduce horizontal padding on laptops and smaller desktops */
-@media (max-width: 1440px) {
-  .VPHero,
-  .VPFeatures {
-    padding-left: 40px !important;
-    padding-right: 40px !important;
-  }
+.Layout.yuyan-home {
+  --vp-nav-height: var(--yy-nav-h);
+}
+
+.Layout.yuyan-home .VPPage {
+  padding: 0;
+}
+
+.Layout.yuyan-home .vp-doc {
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+#download,
+#features,
+#showcase,
+#parity,
+#source {
+  scroll-margin-top: calc(var(--yy-nav-h) + 12px);
+}
+
+/* ===== Shared section header ===== */
+
+.section-inner {
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+.section-head {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--yy-ink);
+}
+
+.section-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--yy-ink-2);
 }
 
 @media (max-width: 960px) {
-  .VPHero,
-  .VPFeatures {
-    padding-left: 24px !important;
-    padding-right: 24px !important;
+  .section-title {
+    font-size: 24px;
   }
+}
+
+/* ===== Shared buttons ===== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--yy-brand);
+  color: #fff !important;
+  box-shadow: 0 6px 16px var(--yy-brand-soft);
+}
+
+.btn-primary:hover {
+  background: var(--yy-brand-deep);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  border: 1px solid var(--yy-line);
+  background: var(--yy-card);
+  color: var(--yy-ink-2) !important;
+}
+
+.btn-ghost:hover {
+  color: var(--yy-ink) !important;
+  border-color: var(--yy-ink-3);
+  transform: translateY(-1px);
+}
+
+.btn-soft {
+  border: 1px solid var(--yy-line);
+  background: var(--yy-bg-soft);
+  color: var(--yy-ink-2) !important;
+}
+
+.btn-soft:hover {
+  color: var(--yy-brand-deep) !important;
+  border-color: var(--yy-brand);
+  background: var(--yy-brand-soft);
+}
+
+/* ===== Privacy policy page keeps default doc layout ===== */
+
+.Layout:not(.yuyan-home) .vp-doc {
+  max-width: 780px;
 }
