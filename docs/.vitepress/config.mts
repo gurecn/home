@@ -4,7 +4,7 @@ export default defineConfig({
   base: '/',
   title: '语燕输入法',
   description:
-    '纯净、安全、轻快的离线中文输入法，支持 Android、iOS、HarmonyOS，完全开源、不联网、不采集。',
+    '纯净、安全、轻快的离线中文输入法，支持 Android、iOS、HarmonyOS，项目开源、不联网、不采集。',
   head: [['link', { rel: 'icon', href: '/logo.svg' }]],
   themeConfig: {
     aside: false,
@@ -18,8 +18,8 @@ export default defineConfig({
       { text: '隐私政策', link: '/privacypolicy' }
     ],
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/gurecn/YuyanIme' },
-      { icon: 'gitee', link: 'https://gitee.com/gurecn/YuyanIme' }
+      { icon: 'github', link: 'https://github.com/gurecn' },
+      { icon: 'gitee', link: 'https://gitee.com/gurecn' }
     ],
     footer: {
       copyright: 'Copyright © 2026 语燕输入法. All Rights Reserved.'

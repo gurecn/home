@@ -8,8 +8,8 @@ const platforms = [
     requirement: 'Android 6.0 及以上',
     desc: '功能最完整的一端：全拼、双拼、五笔画、手写与主题皮肤系统。',
     channels: [
-      { label: 'GitHub Releases', url: 'https://github.com/gurecn/YuyanIme/releases' },
-      { label: 'Gitee Releases', url: 'https://gitee.com/gurecn/YuyanIme/releases' }
+      { label: 'GitHub Releases', url: 'https://github.com/gurecn/YuyanIme-android/releases' },
+      { label: 'Gitee Releases', url: 'https://gitee.com/gurecn/YuyanIme-android/releases' }
     ]
   },
   {

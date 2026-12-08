@@ -11,7 +11,7 @@
 
 | 平台 | 仓库 | 获取方式 |
 |---|---|---|
-| Android | [gurecn/YuyanIme](https://github.com/gurecn/YuyanIme) | [GitHub Releases](https://github.com/gurecn/YuyanIme/releases) / [Gitee Releases](https://gitee.com/gurecn/YuyanIme/releases) |
+| Android | [gurecn/YuyanIme-android](https://github.com/gurecn/YuyanIme-android) | [GitHub Releases](https://github.com/gurecn/YuyanIme-android/releases) / [Gitee Releases](https://gitee.com/gurecn/YuyanIme-android/releases) |
 | iOS | [gurecn/YuyanIme-iOS](https://github.com/gurecn/YuyanIme-iOS) | [App Store](https://apps.apple.com/cn/app/id6839591875) |
 | HarmonyOS | [gurecn/YuyanIme-ohos](https://github.com/gurecn/YuyanIme-ohos) | 应用市场上架中 |
 

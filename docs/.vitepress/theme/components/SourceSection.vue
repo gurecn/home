@@ -2,11 +2,11 @@
 const repos = [
   {
     name: 'Android 端',
-    repo: 'gurecn/YuyanIme',
+    repo: 'gurecn/YuyanIme-android',
     desc: 'Kotlin 实现，全拼、双拼、笔画、手写与主题皮肤系统。',
     links: [
-      { label: 'GitHub', url: 'https://github.com/gurecn/YuyanIme' },
-      { label: 'Gitee', url: 'https://gitee.com/gurecn/YuyanIme' }
+      { label: 'GitHub', url: 'https://github.com/gurecn/YuyanIme-android' },
+      { label: 'Gitee', url: 'https://gitee.com/gurecn/YuyanIme-android' }
     ]
   },
   {
