@@ -8,8 +8,19 @@ const platforms = [
     requirement: 'Android 6.0 及以上',
     desc: '功能最完整的一端：全拼、双拼、五笔画、手写与主题皮肤系统。',
     channels: [
-      { label: 'GitHub Releases', url: 'https://github.com/gurecn/YuyanIme-android/releases' },
-      { label: 'Gitee Releases', url: 'https://gitee.com/gurecn/YuyanIme-android/releases' }
+      { label: 'GitHub', url: 'https://github.com/gurecn/YuyanIme-android/releases' },
+      { label: 'Gitee', url: 'https://gitee.com/gurecn/YuyanIme-android/releases' }
+    ],
+    marketsLive: false,
+    markets: [
+      {
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=com.yuyan.pinyin'
+      },
+      {
+        label: '华为应用市场',
+        url: 'https://appgallery.cloud.huawei.com/appDetail?pkgName=com.yuyan.pinyin'
+      }
     ]
   },
   {
@@ -43,6 +54,23 @@ function onChannelClick(e, url) {
       })
     )
   }
+}
+
+function openMarkets(e, markets) {
+  e.preventDefault()
+  if (window.innerWidth <= 768) {
+    const isHuawei = /Huawei|HONOR/i.test(navigator.userAgent)
+    const target = isHuawei
+      ? markets.find((m) => m.label.includes('华为'))
+      : markets.find((m) => m.label.includes('Google'))
+    window.location.href = (target || markets[0]).url
+    return
+  }
+  window.dispatchEvent(
+    new CustomEvent('yuyan:download', {
+      detail: { markets }
+    })
+  )
 }
 </script>
 
@@ -81,6 +109,13 @@ function onChannelClick(e, url) {
               >{{ c.label }}</a>
             </template>
             <span v-else class="btn btn-disabled" aria-disabled="true">应用市场上架中</span>
+            <button
+              v-if="p.markets"
+              class="btn platform-market-btn"
+              :class="p.marketsLive ? 'btn-primary' : 'btn-soft btn-disabled'"
+              :disabled="!p.marketsLive"
+              @click="openMarkets($event, p.markets)"
+            >{{ p.marketsLive ? '应用市场下载' : '应用市场即将上架' }}</button>
           </div>
         </article>
       </div>
@@ -175,6 +210,19 @@ function onChannelClick(e, url) {
 .btn-disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+.platform-actions button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.platform-market-btn {
+  flex: 1 0 100%;
+}
+
+.platform-market-btn:disabled {
+  cursor: not-allowed;
 }
 
 @media (max-width: 960px) {

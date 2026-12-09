@@ -1,3 +1,7 @@
+<script setup>
+import HeroKeyboard from './HeroKeyboard.vue'
+</script>
+
 <template>
   <section class="hero">
     <div class="hero-inner">
@@ -41,30 +45,8 @@
           </li>
         </ul>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="hero-glow"></div>
-        <div class="hero-deck">
-          <figure class="hero-shot hero-shot-back">
-            <img src="/screenshots/dark.jpg" alt="" width="1080" height="810" loading="eager" />
-          </figure>
-          <figure class="hero-shot hero-shot-front">
-            <img src="/screenshots/qwerty_pinyin.jpg" alt="语燕输入法全拼键盘" width="1080" height="810" loading="eager" />
-          </figure>
-        </div>
-        <div class="hero-chip hero-chip-top">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3.5l7 2.6v5.2c0 4.6-3 8.1-7 9.2-4-1.1-7-4.6-7-9.2V6.1z" />
-            <path d="M9.2 12l2 2 3.6-3.8" />
-          </svg>
-          完全离线 · 数据不出设备
-        </div>
-        <div class="hero-chip hero-chip-bottom">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 4l1.6 4.1L17.7 9.7l-4.1 1.6L12 15.4l-1.6-4.1L6.3 9.7l4.1-1.6z" />
-            <path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" />
-          </svg>
-          智能联想 · 越用越懂你
-        </div>
+      <div class="hero-visual">
+        <HeroKeyboard />
       </div>
     </div>
   </section>
@@ -184,101 +166,6 @@
   position: relative;
   flex: 1 1 520px;
   min-width: 0;
-  padding: 14px 18px;
-}
-
-.hero-glow {
-  position: absolute;
-  inset: -8% -6%;
-  background: radial-gradient(closest-side, var(--yy-brand-soft), transparent 72%);
-  filter: blur(6px);
-}
-
-.hero-deck {
-  position: relative;
-}
-
-.hero-shot {
-  margin: 0;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--yy-line);
-  box-shadow: var(--yy-shadow);
-}
-
-.hero-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.hero-shot-back {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  transform: rotate(3.5deg) translate(30px, 14px) scale(0.96);
-  opacity: 0.92;
-}
-
-.hero-shot-front {
-  position: relative;
-  z-index: 2;
-  transition: transform 0.35s ease;
-}
-
-.hero-visual:hover .hero-shot-front {
-  transform: translateY(-6px);
-}
-
-.hero-chip {
-  position: absolute;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 14px;
-  background: var(--yy-card);
-  border: 1px solid var(--yy-line);
-  box-shadow: 0 12px 32px rgba(23, 36, 43, 0.16);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--yy-ink);
-  white-space: nowrap;
-}
-
-.hero-chip svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  color: var(--yy-brand-deep);
-}
-
-.hero-chip-top {
-  top: -6px;
-  right: -14px;
-  animation: chip-float 6s ease-in-out infinite alternate;
-}
-
-.hero-chip-bottom {
-  bottom: -8px;
-  left: -10px;
-  animation: chip-float 7s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes chip-float {
-  from {
-    transform: translateY(-4px);
-  }
-  to {
-    transform: translateY(4px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-chip {
-    animation: none;
-  }
 }
 
 @media (max-width: 960px) {
@@ -300,25 +187,8 @@
   }
 
   .hero-visual {
-    padding: 10px 12px;
+    width: 100%;
     max-width: 560px;
-  }
-
-  .hero-shot-back {
-    transform: rotate(3deg) translate(18px, 10px) scale(0.96);
-  }
-
-  .hero-chip {
-    font-size: 12px;
-    padding: 8px 12px;
-  }
-
-  .hero-chip-top {
-    right: -6px;
-  }
-
-  .hero-chip-bottom {
-    left: -4px;
   }
 }
 </style>
