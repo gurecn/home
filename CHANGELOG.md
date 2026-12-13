@@ -2,6 +2,12 @@
 
 本仓为官网，尚未纳入发布列车，按日期记录变更；线上由 `main` 推送后的 GitHub Pages 构建决定。
 
+## [未发布]
+
+- 下载区（`PlatformSection.vue`）：HarmonyOS 卡片由「上架推进中」改为「已上架华为应用市场」并挂 AppGallery 直链；Android 的「应用市场下载」按钮启用，`markets` 换成实测的 AppGallery 商品页与 Google Play 封闭测试申请页。
+- 下载弹窗（`DownloadModal.vue`）：多市场脚注改为「商店或申请页」，不把内测申请链接说成商店直链。
+- `README.md`：三端获取方式补华为应用市场两条链接与 Google Play 封闭测试入口。
+
 ## [2026-12-09]
 
 - 优化下载界面效果（`87f4be1`）

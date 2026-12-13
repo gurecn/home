@@ -11,9 +11,9 @@
 
 | 平台 | 仓库 | 获取方式 |
 |---|---|---|
-| Android | [gurecn/YuyanIme-android](https://github.com/gurecn/YuyanIme-android) | [GitHub Releases](https://github.com/gurecn/YuyanIme-android/releases) / [Gitee Releases](https://gitee.com/gurecn/YuyanIme-android/releases) |
+| Android | [gurecn/YuyanIme-android](https://github.com/gurecn/YuyanIme-android) | [华为应用市场](https://appgallery.huawei.com/app/C120082121) / [GitHub Releases](https://github.com/gurecn/YuyanIme-android/releases) / [Gitee Releases](https://gitee.com/gurecn/YuyanIme-android/releases)；[Google Play](https://github.com/gurecn/YuyanIme-android/discussions/949) 封闭测试中，按该页申请加入 |
 | iOS | [gurecn/YuyanIme-iOS](https://github.com/gurecn/YuyanIme-iOS) | [App Store](https://apps.apple.com/cn/app/id6839591875) |
-| HarmonyOS | [gurecn/YuyanIme-ohos](https://github.com/gurecn/YuyanIme-ohos) | 应用市场上架中 |
+| HarmonyOS | [gurecn/YuyanIme-ohos](https://github.com/gurecn/YuyanIme-ohos) | [华为应用市场](https://appgallery.huawei.com/app/detail?id=com.yuyan.pinyin.hm) |
 
 - 隐私政策：<https://www.emzz.cn/privacypolicy.html>（仓库内源文件：[docs/privacypolicy.md](./docs/privacypolicy.md)）
 

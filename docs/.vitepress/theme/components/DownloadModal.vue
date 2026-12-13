@@ -59,7 +59,7 @@ onUnmounted(() => {
 
       <h3 class="dl-title">{{ markets.length ? '应用市场下载' : '下载语燕输入法' }}</h3>
       <p class="dl-sub">
-        {{ markets.length ? '使用手机扫码，直接跳转应用商店' : '用手机扫描二维码，直达下载页面' }}
+        {{ markets.length ? '使用手机扫码，跳转对应商店或内测申请页' : '用手机扫描二维码，直达下载页面' }}
       </p>
 
       <template v-if="markets.length">
@@ -81,7 +81,7 @@ onUnmounted(() => {
             <p class="dl-market-name">{{ m.label }}</p>
           </div>
         </div>
-        <p class="dl-market-note">扫码后前往对应应用商店</p>
+        <p class="dl-market-note">扫码后前往对应商店或申请页</p>
       </template>
 
       <template v-else>

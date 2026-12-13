@@ -11,15 +11,15 @@ const platforms = [
       { label: 'GitHub', url: 'https://github.com/gurecn/YuyanIme-android/releases' },
       { label: 'Gitee', url: 'https://gitee.com/gurecn/YuyanIme-android/releases' }
     ],
-    marketsLive: false,
+    marketsLive: true,
     markets: [
       {
-        label: 'Google Play',
-        url: 'https://play.google.com/store/apps/details?id=com.yuyan.pinyin'
+        label: '华为应用市场',
+        url: 'https://appgallery.huawei.com/app/C120082121'
       },
       {
-        label: '华为应用市场',
-        url: 'https://appgallery.cloud.huawei.com/appDetail?pkgName=com.yuyan.pinyin'
+        label: 'Google Play（内测）',
+        url: 'https://github.com/gurecn/YuyanIme-android/discussions/949'
       }
     ]
   },
@@ -37,11 +37,13 @@ const platforms = [
   {
     id: 'harmony',
     name: 'HarmonyOS',
-    status: '上架推进中',
-    statusTone: 'pending',
+    status: '已上架华为应用市场',
+    statusTone: 'ok',
     requirement: 'HarmonyOS NEXT 及以上',
-    desc: '基于同一离线引擎的全键盘与九宫格拼音，应用市场审核中。',
-    channels: []
+    desc: '基于同一离线引擎的全键盘与九宫格拼音，应用市场搜索「语燕输入法」即可安装。',
+    channels: [
+      { label: '华为应用市场', url: 'https://appgallery.huawei.com/app/detail?id=com.yuyan.pinyin.hm' }
+    ]
   }
 ]
 
