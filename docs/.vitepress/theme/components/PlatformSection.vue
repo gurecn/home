@@ -6,12 +6,11 @@ const platforms = [
     status: '正式版',
     statusTone: 'ok',
     requirement: 'Android 6.0 及以上',
-    desc: '功能最完整的一端：全拼、双拼、五笔画、手写与主题皮肤系统。',
+    desc: '功能最完整的一端：全拼、双拼、五笔画、乱序 17、手写、文本编辑键盘、菜单定制、悬浮模式、物理键盘、花漾字与主题皮肤，数据导出导入覆盖最全。',
     channels: [
       { label: 'GitHub', url: 'https://github.com/gurecn/YuyanIme-android/releases' },
       { label: 'Gitee', url: 'https://gitee.com/gurecn/YuyanIme-android/releases' }
     ],
-    marketsLive: true,
     markets: [
       {
         label: '华为应用市场',
@@ -28,10 +27,10 @@ const platforms = [
     name: 'iOS',
     status: '已上架 App Store',
     statusTone: 'ok',
-    requirement: 'iOS 13.0 及以上',
-    desc: '全键盘与九宫格拼音、联想调频、剪贴板与无痕模式，开箱即用。',
+    requirement: 'iOS 15.0 及以上',
+    desc: '全拼、双拼、五笔画、乱序 17 与智能英文，支持键盘调节、空格移光标、按键反馈、深色模式，以及设置与剪贴板数据导出导入。',
     channels: [
-      { label: 'App Store 下载', url: 'https://apps.apple.com/cn/app/id6839591875' }
+      { label: 'App Store 下载', url: 'https://apps.apple.com/cn/app/id6839591875', title: 'App Store 下载' }
     ]
   },
   {
@@ -40,39 +39,22 @@ const platforms = [
     status: '已上架华为应用市场',
     statusTone: 'ok',
     requirement: 'HarmonyOS NEXT 及以上',
-    desc: '基于同一离线引擎的全键盘与九宫格拼音，应用市场搜索「语燕输入法」即可安装。',
+    desc: '共用同一离线引擎，支持全拼、双拼、五笔画、乱序 17、键盘调节、空格移光标、深色模式，以及设置、键盘布局与剪贴板数据导出导入，应用市场搜索「语燕输入法」即可安装。',
     channels: [
-      { label: '华为应用市场', url: 'https://appgallery.huawei.com/app/detail?id=com.yuyan.pinyin.hm' }
+      { label: '华为应用市场', url: 'https://appgallery.huawei.com/app/detail?id=com.yuyan.pinyin.hm', title: '华为应用市场' }
     ]
   }
 ]
 
-function onChannelClick(e, url) {
+function onChannelClick(e, url, title) {
   if (window.innerWidth > 768) {
     e.preventDefault()
     window.dispatchEvent(
       new CustomEvent('yuyan:download', {
-        detail: { url }
+        detail: { url, title }
       })
     )
   }
-}
-
-function openMarkets(e, markets) {
-  e.preventDefault()
-  if (window.innerWidth <= 768) {
-    const isHuawei = /Huawei|HONOR/i.test(navigator.userAgent)
-    const target = isHuawei
-      ? markets.find((m) => m.label.includes('华为'))
-      : markets.find((m) => m.label.includes('Google'))
-    window.location.href = (target || markets[0]).url
-    return
-  }
-  window.dispatchEvent(
-    new CustomEvent('yuyan:download', {
-      detail: { markets }
-    })
-  )
 }
 </script>
 
@@ -107,17 +89,19 @@ function openMarkets(e, markets) {
                 :href="c.url"
                 target="_blank"
                 rel="noopener noreferrer"
-                @click="onChannelClick($event, c.url)"
+                @click="onChannelClick($event, c.url, c.title)"
               >{{ c.label }}</a>
             </template>
             <span v-else class="btn btn-disabled" aria-disabled="true">应用市场上架中</span>
-            <button
-              v-if="p.markets"
-              class="btn platform-market-btn"
-              :class="p.marketsLive ? 'btn-primary' : 'btn-soft btn-disabled'"
-              :disabled="!p.marketsLive"
-              @click="openMarkets($event, p.markets)"
-            >{{ p.marketsLive ? '应用市场下载' : '应用市场即将上架' }}</button>
+            <a
+              v-for="m in p.markets || []"
+              :key="m.label"
+              class="btn btn-primary platform-market-btn"
+              :href="m.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              @click="onChannelClick($event, m.url, m.label)"
+            >{{ m.label }}</a>
           </div>
         </article>
       </div>
@@ -214,17 +198,11 @@ function openMarkets(e, markets) {
   opacity: 0.6;
 }
 
-.platform-actions button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
 .platform-market-btn {
-  flex: 1 0 100%;
-}
-
-.platform-market-btn:disabled {
-  cursor: not-allowed;
+  flex: 1 1 calc(50% - 5px);
+  min-width: 0;
+  padding: 11px 10px;
+  font-size: 13px;
 }
 
 @media (max-width: 960px) {
@@ -235,6 +213,11 @@ function openMarkets(e, markets) {
   .platform-grid {
     grid-template-columns: 1fr;
     margin-top: 36px;
+  }
+
+  .platform-market-btn {
+    padding: 11px 8px;
+    font-size: 12.5px;
   }
 }
 </style>

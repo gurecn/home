@@ -61,7 +61,7 @@ const active = ref(groups[0].id)
         </li>
       </ul>
 
-      <p class="showcase-note">截图来自 Android 端，iOS 与 HarmonyOS 界面风格一致、细节略有差异。</p>
+      <p class="showcase-note">截图来自 Android 端；手写识别、文本编辑键盘、菜单定制、悬浮模式、物理键盘、花漾字与自定义主题为 Android 独有，iOS 与 HarmonyOS 界面风格一致、细节略有差异。</p>
     </div>
   </section>
 </template>

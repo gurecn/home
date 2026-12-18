@@ -11,8 +11,8 @@ const features = [
     icon: 'incognito'
   },
   {
-    title: '全拼与九键',
-    desc: '全键盘与九宫格双布局，横竖屏自动适配，单手也轻松。',
+    title: '多输入方案',
+    desc: '全拼、九宫格、双拼、五笔画、乱序 17 与智能英文，横竖屏自动适配，单手也轻松。',
     icon: 'keyboard'
   },
   {

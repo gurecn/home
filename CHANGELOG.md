@@ -4,8 +4,11 @@
 
 ## [未发布]
 
-- 下载区（`PlatformSection.vue`）：HarmonyOS 卡片由「上架推进中」改为「已上架华为应用市场」并挂 AppGallery 直链；Android 的「应用市场下载」按钮启用，`markets` 换成实测的 AppGallery 商品页与 Google Play 封闭测试申请页。
-- 下载弹窗（`DownloadModal.vue`）：多市场脚注改为「商店或申请页」，不把内测申请链接说成商店直链。
+- 三端功能对照表（`ParitySection.vue`）：精简为 15 项大功能对照，移除空格键滑动移动光标、按键音效 / 振动 / 字号等细项；「用户数据导出 / 导入」在 iOS 与 HarmonyOS 标为「部分支持」并注明各自覆盖模块；手写识别、文本编辑键盘、菜单定制、悬浮模式、物理键盘、花漾字、主题与皮肤标为 Android 端独有。
+- 平台卡片（`PlatformSection.vue`）：同步三端能力与数据导出范围文案；iOS 系统要求由 13.0 更正为 15.0（与工程 `IPHONEOS_DEPLOYMENT_TARGET` 一致）；HarmonyOS 卡片为「已上架华为应用市场」并挂 AppGallery 直链；Android 卡片拆分为「华为应用市场」「Google Play（内测）」两个并排一行的直达按钮。
+- 下载弹窗（`DownloadModal.vue`）：桌面端点击任一渠道（含应用市场）弹出该链接的二维码与可点击链接，标题按渠道显示；手机端不拦截、直接打开链接；移除原多市场同屏弹窗。
+- 功能卡片（`FeatureSection.vue`）：「全拼与九键」改为「多输入方案」，覆盖双拼 / 五笔画 / 乱序 17 / 智能英文。
+- 截图脚注（`ShowcaseSection.vue`）：注明手写识别、文本编辑键盘、菜单定制、悬浮模式、物理键盘、花漾字与自定义主题为 Android 独有。
 - `README.md`：三端获取方式补华为应用市场两条链接与 Google Play 封闭测试入口。
 
 ## [2026-12-09]

@@ -1,15 +1,20 @@
 <script setup>
 const rows = [
-  { name: '全拼 / 九宫格键盘', a: true, i: true, h: true },
-  { name: '候选联想 · 词频调频', a: true, i: true, h: true },
-  { name: '常用语快捷输入', a: true, i: true, h: true },
-  { name: '剪贴板历史', a: true, i: true, h: true },
-  { name: '无痕模式（三档）', a: true, i: true, h: true },
-  { name: '按键音效 · 候选字号', a: true, i: true, h: true },
-  { name: '双拼输入', a: true, i: false, h: false },
-  { name: '五笔画', a: true, i: false, h: false },
-  { name: '手写识别', a: true, i: false, h: false },
-  { name: '主题与皮肤', a: true, i: false, h: false }
+  { name: '中文输入（全拼 / 九宫格 / 双拼 / 五笔画 / 乱序 17）', a: 'yes', i: 'yes', h: 'yes' },
+  { name: '候选联想 · 词频调频', a: 'yes', i: 'yes', h: 'yes' },
+  { name: '常用语快捷输入', a: 'yes', i: 'yes', h: 'yes' },
+  { name: '剪贴板历史', a: 'yes', i: 'yes', h: 'yes' },
+  { name: '无痕模式（三档）', a: 'yes', i: 'yes', h: 'yes' },
+  { name: '键盘尺寸与位置调节', a: 'yes', i: 'yes', h: 'yes' },
+  { name: '深色模式', a: 'yes', i: 'yes', h: 'yes' },
+  { name: '用户数据导出 / 导入', a: 'yes', i: 'partial', h: 'partial' },
+  { name: '手写识别', a: 'yes', i: 'no', h: 'no' },
+  { name: '文本编辑键盘（光标控制）', a: 'yes', i: 'no', h: 'no' },
+  { name: '菜单定制', a: 'yes', i: 'no', h: 'no' },
+  { name: '悬浮模式', a: 'yes', i: 'no', h: 'no' },
+  { name: '物理键盘支持', a: 'yes', i: 'no', h: 'no' },
+  { name: '花漾字', a: 'yes', i: 'no', h: 'no' },
+  { name: '主题与皮肤', a: 'yes', i: 'no', h: 'no' }
 ]
 
 const cols = [
@@ -24,7 +29,7 @@ const cols = [
     <div class="section-inner">
       <header class="section-head">
         <h2 class="section-title">三端功能对照</h2>
-        <p class="section-sub">核心能力三端对齐，Android 端输入方案最全，其余功能在逐步同步中。</p>
+        <p class="section-sub">核心输入、词库与隐私能力三端一致；手写识别、文本编辑键盘、菜单定制、悬浮模式、物理键盘、花漾字与主题皮肤为 Android 端独有。</p>
       </header>
 
       <div class="parity-table-wrap">
@@ -39,12 +44,13 @@ const cols = [
             <tr v-for="r in rows" :key="r.name">
               <th scope="row">{{ r.name }}</th>
               <td v-for="c in cols" :key="c.key">
-                <span v-if="r[c.key]" class="cell-yes" aria-label="已支持">
+                <span v-if="r[c.key] === 'yes'" class="cell-yes" aria-label="已支持">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4.5 12.5l5 5 10-11" />
                   </svg>
                   已支持
                 </span>
+                <span v-else-if="r[c.key] === 'partial'" class="cell-partial" title="仅部分数据模块">部分支持</span>
                 <span v-else class="cell-planned">规划中</span>
               </td>
             </tr>
@@ -52,7 +58,7 @@ const cols = [
         </table>
       </div>
 
-      <p class="parity-note">对照结果基于三端源码逐项核对（2026 年 12 月），功能同步随版本更新推进。</p>
+      <p class="parity-note">对照结果基于三端源码逐项核对（2026 年 12 月），功能同步随版本更新推进。<br />「部分支持」指用户数据导出 / 导入：iOS 仅支持设置与剪贴板历史，HarmonyOS 仅支持设置、键盘布局与剪贴板历史；Android 覆盖设置、常用语、用户自造词、键盘菜单与符号布局、自定义主题与剪贴板历史。</p>
     </div>
   </section>
 </template>
@@ -128,6 +134,18 @@ const cols = [
 .cell-yes svg {
   width: 14px;
   height: 14px;
+}
+
+.cell-partial {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border: 1px solid var(--yy-line);
+  border-radius: 999px;
+  background: var(--yy-bg-mute);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--yy-ink-2);
 }
 
 .cell-planned {
