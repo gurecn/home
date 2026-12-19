@@ -9,6 +9,7 @@ const groups = [
       { src: '/screenshots/qwerty_pinyin.jpg', name: '全拼 · 全键盘', desc: '26 键布局，分词键辅助长句输入' },
       { src: '/screenshots/t9_pinyin.jpg', name: '全拼 · 九宫格', desc: '九键拼音，单手快速打字' },
       { src: '/screenshots/double_pinyin.jpg', name: '双拼', desc: '小鹤、自然码、微软等 7 种方案' },
+      { src: '/screenshots/double_lx17.jpg', name: '乱序 17 键', desc: '17 键韵母乱序布局，支持拼音选择' },
       { src: '/screenshots/stroke_pinyin.jpg', name: '五笔画', desc: '横竖撇捺折，不会拼音也能打' },
       { src: '/screenshots/writing_pinyin.jpg', name: '手写识别', desc: '生僻字手写即出，识别精准' }
     ]
@@ -21,6 +22,7 @@ const groups = [
       { src: '/screenshots/onehand.jpg', name: '单手键盘', desc: '左右手布局，大屏不踮指' },
       { src: '/screenshots/float.jpg', name: '悬浮键盘', desc: '可移动可缩放，随时随地输入' },
       { src: '/screenshots/clipboard.jpg', name: '剪贴板历史', desc: '本地留存复制记录，一键上屏' },
+      { src: '/screenshots/textedit.jpg', name: '编辑键盘', desc: '光标控制与复制粘贴，长文修改更顺手' },
       { src: '/screenshots/emoji.jpg', name: '表情与符号', desc: 'Emoji、符号分类齐全' }
     ]
   }

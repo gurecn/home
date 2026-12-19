@@ -4,6 +4,7 @@
 
 ## [未发布]
 
+- 键盘一览（`ShowcaseSection.vue`）：「输入方案」新增乱序 17 键（`screenshots/double_lx17.jpg`），「键盘与面板」新增编辑键盘（`screenshots/textedit.jpg`，光标控制与复制粘贴）。
 - 三端功能对照表（`ParitySection.vue`）：精简为 15 项大功能对照，移除空格键滑动移动光标、按键音效 / 振动 / 字号等细项；「用户数据导出 / 导入」在 iOS 与 HarmonyOS 标为「部分支持」并注明各自覆盖模块；手写识别、文本编辑键盘、菜单定制、悬浮模式、物理键盘、花漾字、主题与皮肤标为 Android 端独有。
 - 平台卡片（`PlatformSection.vue`）：同步三端能力与数据导出范围文案；iOS 系统要求由 13.0 更正为 15.0（与工程 `IPHONEOS_DEPLOYMENT_TARGET` 一致）；HarmonyOS 卡片为「已上架华为应用市场」并挂 AppGallery 直链；Android 卡片拆分为「华为应用市场」「Google Play（内测）」两个并排一行的直达按钮。
 - 下载弹窗（`DownloadModal.vue`）：桌面端点击任一渠道（含应用市场）弹出该链接的二维码与可点击链接，标题按渠道显示；手机端不拦截、直接打开链接；移除原多市场同屏弹窗。
