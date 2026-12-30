@@ -7,10 +7,10 @@ const rows = [
   { name: '无痕模式（三档）', a: 'yes', i: 'yes', h: 'yes' },
   { name: '键盘尺寸与位置调节', a: 'yes', i: 'yes', h: 'yes' },
   { name: '深色模式', a: 'yes', i: 'yes', h: 'yes' },
+  { name: '菜单定制', a: 'yes', i: 'yes', h: 'yes' },
   { name: '用户数据导出 / 导入', a: 'yes', i: 'partial', h: 'partial' },
   { name: '手写识别', a: 'yes', i: 'no', h: 'no' },
   { name: '文本编辑键盘（光标控制）', a: 'yes', i: 'no', h: 'no' },
-  { name: '菜单定制', a: 'yes', i: 'no', h: 'no' },
   { name: '悬浮模式', a: 'yes', i: 'no', h: 'no' },
   { name: '物理键盘支持', a: 'yes', i: 'no', h: 'no' },
   { name: '花漾字', a: 'yes', i: 'no', h: 'no' },
@@ -29,7 +29,7 @@ const cols = [
     <div class="section-inner">
       <header class="section-head">
         <h2 class="section-title">三端功能对照</h2>
-        <p class="section-sub">核心输入、词库与隐私能力三端一致；手写识别、文本编辑键盘、菜单定制、悬浮模式、物理键盘、花漾字与主题皮肤为 Android 端独有。</p>
+        <p class="section-sub">核心输入、词库与隐私能力三端一致；手写识别、文本编辑键盘、悬浮模式、物理键盘、花漾字与主题皮肤为 Android 端独有。</p>
       </header>
 
       <div class="parity-table-wrap">
@@ -58,7 +58,7 @@ const cols = [
         </table>
       </div>
 
-      <p class="parity-note">对照结果基于三端源码逐项核对（2026 年 12 月），功能同步随版本更新推进。<br />「部分支持」指用户数据导出 / 导入：iOS 仅支持设置与剪贴板历史，HarmonyOS 仅支持设置、键盘布局与剪贴板历史；Android 覆盖设置、常用语、用户自造词、键盘菜单与符号布局、自定义主题与剪贴板历史。</p>
+      <p class="parity-note">对照结果基于三端源码逐项核对（2026 年 12 月），功能同步随版本更新推进。<br />「部分支持」指用户数据导出 / 导入：iOS 与 HarmonyOS 覆盖设置、常用语、用户自造词、键盘布局与大小、剪贴板历史五个模块，未开启「允许完全访问」（iOS）或「完整体验模式」（HarmonyOS）时受限模块置灰不可选；Android 另覆盖键盘菜单与符号布局、自定义主题。</p>
     </div>
   </section>
 </template>

@@ -28,7 +28,7 @@ const platforms = [
     status: '已上架 App Store',
     statusTone: 'ok',
     requirement: 'iOS 15.0 及以上',
-    desc: '全拼、双拼、五笔画、乱序 17 与智能英文，支持键盘调节、空格移光标、按键反馈、深色模式，以及设置与剪贴板数据导出导入。',
+    desc: '全拼、双拼、五笔画、乱序 17 与智能英文，支持键盘调节、菜单定制、空格移光标、按键反馈、深色模式，以及设置、常用语、用户自造词、键盘布局与剪贴板的数据导出导入。',
     channels: [
       { label: 'App Store 下载', url: 'https://apps.apple.com/cn/app/id6839591875', title: 'App Store 下载' }
     ]
@@ -39,7 +39,7 @@ const platforms = [
     status: '已上架华为应用市场',
     statusTone: 'ok',
     requirement: 'HarmonyOS NEXT 及以上',
-    desc: '共用同一离线引擎，支持全拼、双拼、五笔画、乱序 17、键盘调节、空格移光标、深色模式，以及设置、键盘布局与剪贴板数据导出导入，应用市场搜索「语燕输入法」即可安装。',
+    desc: '共用同一离线引擎，支持全拼、双拼、五笔画、乱序 17、键盘调节、菜单定制、空格移光标、深色模式，以及设置、常用语、用户自造词、键盘布局与剪贴板的数据导出导入，应用市场搜索「语燕输入法」即可安装。',
     channels: [
       { label: '华为应用市场', url: 'https://appgallery.huawei.com/app/detail?id=com.yuyan.pinyin.hm', title: '华为应用市场' }
     ]
